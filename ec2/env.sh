@@ -77,8 +77,12 @@ collect_ssh_stream() (
 # Optional awk regular expression matched against the TiKV instance name
 # (infra-tidb-tikv-<cluster>-<id>). Only matching instances are collected by
 # pull_tikv_log.sh and pull_rocksdb_log.sh. Empty = collect all TiKV instances.
-# NAID-12651: the stuck store (store id 1879666671). Set to empty to collect every TiKV.
-: "${TIKV_INSTANCE_FILTER=0a031a1e}"
+# NAID-12651 (previous run): the stuck store 0a031a1e (store id 1879666671).
+# : "${TIKV_INSTANCE_FILTER=0a031a1e}"
+# NAID-12651 (R&D request): the stores that took over leadership during the incident.
+#   store 1882268494 -> 0a03d802, store 1879648001 -> 0a03b3fd
+# Set to empty to collect every TiKV.
+: "${TIKV_INSTANCE_FILTER=0a03d802|0a03b3fd}"
 # : "${TIKV_INSTANCE_FILTER=}"
 
 # Optional awk regular expression. Matching CDC log lines are excluded from output.
