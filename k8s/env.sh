@@ -33,7 +33,7 @@ fi
 : "${END_TIME:=2026-11-13 20:00:00}"
 : "${TIMEZONE_OFFSET:=+00:00}"
 
-: "${INTERVAL_MINUTES:=60}"
+: "${INTERVAL_MINUTES:=360}"
 : "${DIAG_BASE_URL:=http://localhost:4917}"
 # Optional extended regex on TiKV pod names for the log pulls (pull_tikv_log.sh,
 # pull_rocksdb_log.sh), e.g. TIKV_POD_FILTER='tikv-(0|10|13|14)$'. Empty = all TiKV pods.
