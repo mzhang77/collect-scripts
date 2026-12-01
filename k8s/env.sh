@@ -26,11 +26,11 @@ fi
 
 # Canonical input time format, in UTC:
 #   YYYY-MM-DD HH:MM:SS
-# 2026-11-19 13:30 -> 17:30 UTC (4h): the Titan blob write at ~14:20 UTC that pushed the
-# blob compression factor to ~700 on tikv-10/13/14, and the first ~3h of the region
-# split/merge thrashing it caused. ~150MB of metrics per hour -> ~600MB, one Clinic chunk.
-: "${BEGIN_TIME:=2026-11-20 19:00:00}"
-: "${END_TIME:=2026-11-20 20:00:00}"
+# 2026-11-30 18:00 -> 2026-12-01 18:00 UTC (24h): shared-dev-eks TiKV memory investigation.
+# One full day after the 11-24 rolling restart, to see the RSS trend against backup /
+# log-backup / CDC activity. ~150MB of metrics per hour -> ~3.6GB, 24 one-hour chunks.
+: "${BEGIN_TIME:=2026-11-13 14:00:00}"
+: "${END_TIME:=2026-11-13 20:00:00}"
 : "${TIMEZONE_OFFSET:=+00:00}"
 
 : "${INTERVAL_MINUTES:=60}"
