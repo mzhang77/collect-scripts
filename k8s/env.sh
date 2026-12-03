@@ -27,11 +27,10 @@ fi
 # Canonical input time format, in UTC:
 #   YYYY-MM-DD HH:MM:SS
 # NAID-12671 magikarp-prod-eks: TiCDC (new arch) resolved-ts stalls on large tables.
-# Episode 1: 2026-12-02 ~21:14 -> 22:33 UTC. Collect 20:30 -> 23:00 (default below).
-# Episode 2: 2026-12-03 ~13:42 -> 15:04 UTC. Run again with:
-#   BEGIN_TIME="2026-12-03 13:00:00" END_TIME="2026-12-03 15:30:00" ./<script>.sh
-: "${BEGIN_TIME:=2026-12-02 20:30:00}"
-: "${END_TIME:=2026-12-02 23:00:00}"
+# Episode 1: 2026-12-02 ~21:14 -> 22:33 UTC. Collected 20:30 -> 23:00 (done 2026-12-03).
+# Episode 2: 2026-12-03 ~13:42 -> 15:04 UTC. Collect 13:00 -> 15:30 (default below).
+: "${BEGIN_TIME:=2026-12-03 13:00:00}"
+: "${END_TIME:=2026-12-03 15:30:00}"
 : "${TIMEZONE_OFFSET:=+00:00}"
 
 : "${INTERVAL_MINUTES:=360}"
