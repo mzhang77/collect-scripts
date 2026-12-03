@@ -26,11 +26,12 @@ fi
 
 # Canonical input time format, in UTC:
 #   YYYY-MM-DD HH:MM:SS
-# 2026-11-30 18:00 -> 2026-12-01 18:00 UTC (24h): shared-dev-eks TiKV memory investigation.
-# One full day after the 11-24 rolling restart, to see the RSS trend against backup /
-# log-backup / CDC activity. ~150MB of metrics per hour -> ~3.6GB, 24 one-hour chunks.
-: "${BEGIN_TIME:=2026-11-13 14:00:00}"
-: "${END_TIME:=2026-11-13 20:00:00}"
+# NAID-12671 magikarp-prod-eks: TiCDC (new arch) resolved-ts stalls on large tables.
+# Episode 1: 2026-12-02 ~21:14 -> 22:33 UTC. Collect 20:30 -> 23:00 (default below).
+# Episode 2: 2026-12-03 ~13:42 -> 15:04 UTC. Run again with:
+#   BEGIN_TIME="2026-12-03 13:00:00" END_TIME="2026-12-03 15:30:00" ./<script>.sh
+: "${BEGIN_TIME:=2026-12-02 20:30:00}"
+: "${END_TIME:=2026-12-02 23:00:00}"
 : "${TIMEZONE_OFFSET:=+00:00}"
 
 : "${INTERVAL_MINUTES:=360}"
