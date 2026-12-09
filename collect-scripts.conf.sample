@@ -1,0 +1,44 @@
+# Sample private config for collect-scripts.
+#
+# Machine- and customer-specific settings (Clinic token, default namespace / cluster,
+# PD domain, TLS cert paths) live in this file, never in the scripts or in git.
+# Both ec2/env.sh and k8s/env.sh source it before setting their own defaults.
+#
+# Setup:
+#   mkdir -p ~/.config/pingcap
+#   cp collect-scripts.conf.sample ~/.config/pingcap/collect-scripts
+#   chmod 600 ~/.config/pingcap/collect-scripts   # env.sh warns if group/others can read it
+#   $EDITOR ~/.config/pingcap/collect-scripts     # replace every <...> placeholder
+#
+# Use a different file (e.g. one per customer):
+#   COLLECT_CONF=~/.config/pingcap/collect-scripts.other ./k8s/pull_tidb_log.sh
+#
+# The file is plain shell (sourced with `.`): KEY='value', no spaces around '='.
+# Anything exported in the environment for a single run still wins where noted below.
+# Do NOT commit the filled-in copy. It contains a secret token.
+
+# --- PingCAP Clinic --------------------------------------------------------
+# Token used to upload diag data to Clinic (k8s/tiup_collectk.sh, ec2/tiup_metrics.sh).
+# Get it from the Clinic web UI (cluster page -> upload token).
+# k8s/tiup_collectk.sh can read it from a file instead: CLINIC_TOKEN_FILE=/path/to/token.
+CLINIC_TOKEN='<your-clinic-upload-token>'
+
+# --- k8s/ scripts ----------------------------------------------------------
+# Default namespace. Resolution order in k8s/env.sh:
+#   NAMESPACE env var > namespace of the current kubectl context > K8S_NAMESPACE.
+# CLUSTER_NAME defaults to "${NAMESPACE}-eks" unless exported.
+K8S_NAMESPACE='<k8s-namespace>'
+
+# --- ec2/ scripts ----------------------------------------------------------
+# Default cluster for ec2/*.sh. Override per run with CLUSTER_NAME, e.g.
+#   CLUSTER_NAME=other-cluster-prod ./ec2/pull_tidb_log.sh
+EC2_CLUSTER='<cluster-name>'
+
+# Used only by ec2/tiup_metrics.sh. The PD address it builds is
+#   <pd-host>.${PD_DOMAIN}:2379
+# and the TLS files are the client cert/key/CA on the remote host that tiup diag uses
+# to talk to PD.
+PD_DOMAIN='<pd.domain.example>'
+TLS_CA_FILE='</path/to/ca.pem>'
+TLS_CERT_FILE='</path/to/client-cert.pem>'
+TLS_KEY_FILE='</path/to/client-key.pem>'
